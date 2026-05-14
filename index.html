@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>⚡ ИИ в ВС РФ | Стратегический обзор 2026 | Автономные системы</title>
+    <meta name="description" content="Искусственный интеллект в вооруженных силах России: беспилотные системы, управление войсками, ПВО, перспективы развития до 2030 года">
+    <meta name="keywords" content="ИИ, военные технологии, БПЛА, беспилотники, искусственный интеллект, ВС РФ, автономные системы">
+    <meta property="og:title" content="Искусственный интеллект в ВС РФ | Стратегический обзор">
+    <meta property="og:description" content="Полный анализ применения ИИ в российской армии: от автономных дронов до систем управления">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a1110;
+            --bg-secondary: #0f1c18;
+            --bg-card: #0f1b17;
+            --bg-header: #13261f;
+            --text-primary: #e2e8e6;
+            --text-secondary: #bccfc2;
+            --text-muted: #7a9b8a;
+            --border: #2a4738;
+            --accent: #d4a259;
+            --accent-light: #f0cf8c;
+            --accent-dark: #a57c2c;
+            --danger: #b84c3c;
+            --success: #5a9e6e;
+        }
+
+        body.light-theme {
+            --bg-primary: #f0f4f0;
+            --bg-secondary: #e8ede8;
+            --bg-card: #ffffff;
+            --bg-header: #eef3ea;
+            --text-primary: #1a2a24;
+            --text-secondary: #3a5a4a;
+            --text-muted: #6a8a7a;
+            --border: #c8d8cc;
+            --accent: #b8860b;
+            --accent-light: #d4a259;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.55;
+            scroll-behavior: smooth;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 45px 45px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(4px);
+        }
+        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); background: var(--accent); color: var(--bg-primary); }
+
+        .sticky-toc {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1rem 0.8rem;
+            z-index: 99;
+            backdrop-filter: blur(8px);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .sticky-toc ul { list-style: none; }
+        .sticky-toc li { margin: 0.6rem 0; }
+        .sticky-toc a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            position: relative;
+        }
+        .sticky-toc a::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .sticky-toc a:hover::before, .sticky-toc a.active::before { width: 6px; }
+        .sticky-toc a:hover, .sticky-toc a.active { color: var(--accent); transform: translateX(5px); }
+
+        .hero {
+            background: linear-gradient(115deg, #0a1411 0%, #122a22 100%);
+            border-bottom: 3px solid var(--accent);
+            padding: 3rem 1.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,162,89,0.08) 0%, transparent 70%);
+            animation: heroPulse 8s ease-in-out infinite;
+        }
+        @keyframes heroPulse {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            50% { transform: translate(5%, 5%) scale(1.05); opacity: 0.6; }
+        }
+        body.light-theme .hero { background: linear-gradient(115deg, #dce8e0 0%, #c8dcc8 100%); }
+        .hero-content { max-width: 1300px; margin: 0 auto; position: relative; z-index: 2; }
+        .badge {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid var(--accent);
+            padding: 0.3rem 1.2rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            font-family: monospace;
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+        @keyframes badgeGlow {
+            0%, 100% { border-left-color: var(--accent); box-shadow: 0 0 0px; }
+            50% { border-left-color: var(--accent-light); box-shadow: 0 0 8px var(--accent); }
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #f5efdf, var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            max-width: 900px;
+            margin: 1rem 0;
+            animation: titleFade 1s ease-out;
+        }
+        @keyframes titleFade {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(212, 162, 89, 0.3); }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem 1.5rem 2rem 300px; }
+
+        /* Scroll reveal анимации */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .chapter, .stat-card, .table-wrapper, .diagram-card, .facts-grid, .timeline, .animated-svg, .photo-place {
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        .chapter.visible, .stat-card.visible, .table-wrapper.visible, .diagram-card.visible, .facts-grid.visible, .timeline.visible, .animated-svg.visible, .photo-place.visible {
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        .stat-card.visible { animation: fadeInLeft 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards; }
+        
+        .chapter {
+            background: var(--bg-card);
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .chapter:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.5); border-color: var(--accent); }
+        .chapter-header {
+            background: var(--bg-header);
+            padding: 1rem 2rem;
+            border-left: 6px solid var(--accent);
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+            transition: border-left-width 0.3s ease;
+        }
+        .chapter:hover .chapter-header { border-left-width: 10px; }
+        .chapter-number {
+            font-family: monospace;
+            font-weight: 800;
+            background: var(--bg-primary);
+            color: var(--accent);
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        .chapter:hover .chapter-number { background: var(--accent); color: var(--bg-primary); }
+        .chapter h2 { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
+        .chapter-content { padding: 1.8rem 2rem 2rem; }
+
+        /* Место для фотографий с реальными изображениями */
+        .photo-place {
+            background: linear-gradient(135deg, var(--bg-header), var(--bg-secondary));
+            border-radius: 24px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            border: 1px solid var(--accent);
+            transition: all 0.3s;
+        }
+        .photo-place:hover { transform: translateY(-3px); border-color: var(--accent-light); box-shadow: 0 10px 25px -8px rgba(0,0,0,0.3); }
+        .photo-place img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            margin: 0 auto;
+        }
+        .photo-place p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-family: monospace;
+            margin-top: 0.8rem;
+        }
+
+        /* Анимированные SVG-блоки */
+        .animated-svg {
+            background: linear-gradient(135deg, var(--bg-header), var(--bg-secondary));
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .animated-svg:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 25px -8px rgba(0,0,0,0.3); }
+        .animated-svg svg { max-width: 100%; height: auto; }
+        .animated-svg p { margin-top: 0.8rem; font-size: 0.75rem; color: var(--accent); font-family: monospace; letter-spacing: 1px; }
+
+        /* Таблицы без прокрутки — адаптивные */
+        .table-wrapper {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            overflow-x: visible;
+        }
+        .table-wrapper:hover { border-color: var(--accent); box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            display: table;
+        }
+        .styled-table th {
+            background: var(--bg-header);
+            color: var(--accent);
+            padding: 12px;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+        .styled-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        .styled-table tr:hover td { background: rgba(212, 162, 89, 0.15); }
+        
+        @media (max-width: 768px) {
+            .styled-table th, .styled-table td { padding: 8px 6px; font-size: 0.75rem; }
+            .table-wrapper { overflow-x: auto; }
+        }
+
+        .diagram-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .diagram-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 1.3rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid var(--border);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,162,89,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .stat-card:hover::before { left: 100%; }
+        .stat-card:hover { border-color: var(--accent); transform: translateY(-5px) scale(1.02); background: var(--bg-header); }
+        .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1.2; transition: text-shadow 0.3s; }
+        .stat-card:hover .stat-number { text-shadow: 0 0 8px var(--accent); animation: pulse 0.5s ease; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .quote {
+            background: var(--bg-header);
+            border-left: 5px solid var(--accent);
+            padding: 1.2rem 1.8rem;
+            margin: 1.5rem 0;
+            border-radius: 18px;
+            font-style: italic;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        .quote:hover { transform: translateX(8px); border-left-width: 8px; }
+
+        .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.8rem; }
+        .fact-card {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .fact-card:hover { transform: translateY(-5px) scale(1.02); border-left-width: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .fact-number { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+
+        .timeline { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            border-left: 2px solid var(--accent);
+            padding-left: 1rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .timeline-item:hover { transform: translateX(8px); border-left-width: 4px; }
+        .timeline-year { font-weight: 800; color: var(--accent); min-width: 70px; }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 2px solid var(--accent-dark);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+        }
+        .btn-up {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            width: 48px;
+            height: 48px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 99;
+            color: #0f1a15;
+        }
+        .btn-up:hover { transform: scale(1.1) translateY(-3px); background: var(--accent-light); }
+
+        @media (max-width: 1024px) { .container { padding: 2rem 1.2rem; } .sticky-toc { display: none; } }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .chapter h2 { font-size: 1.3rem; }
+            .chapter-content { padding: 1.2rem; }
+            .chapter-header { padding: 0.8rem 1.2rem; }
+        }
+        .highlight { background: rgba(212, 162, 89, 0.2); padding: 0 4px; border-radius: 6px; transition: all 0.2s; }
+        .highlight:hover { background: rgba(212, 162, 89, 0.4); }
+        canvas { max-height: 250px; margin: 1rem 0; }
+        .flex-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0; }
+        .flex-row > * { flex: 1; min-width: 200px; }
+    </style>
+</head>
+<body>
+<div class="reading-progress" id="readingProgress"></div>
+<button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+<button class="btn-up" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="badge"><i class="fas fa-microchip"></i> СТРАТЕГИЧЕСКИЙ ОБЗОР 2026</div>
+        <h1>Искусственный интеллект в вооруженных силах РФ:<br> автономные системы, управление и стратегия 2026–2030</h1>
+        <div class="hero-meta">
+            <span><i class="fas fa-calendar-alt"></i> Актуально: апрель 2026</span>
+            <span><i class="fas fa-drone"></i> Войска БПЛА · Система «Свод» · V2U</span>
+            <span><i class="fas fa-chalkboard-user"></i> ИИ-поддержка решений</span>
+            <span><i class="fas fa-shield-virus"></i> ПВО с нейросетевыми алгоритмами</span>
+        </div>
+    </div>
+</header>
+
+<div class="sticky-toc" id="stickyToc">
+    <ul>
+        <li><a href="#ch1"><i class="fas fa-flag"></i> 01 Стратегия</a></li>
+        <li><a href="#ch2"><i class="fas fa-drone"></i> 02 БПЛА и ИИ</a></li>
+        <li><a href="#ch3"><i class="fas fa-brain"></i> 03 Управление «Свод»</a></li>
+        <li><a href="#ch4"><i class="fas fa-shield-haltered"></i> 04 ПВО / ПРО</a></li>
+        <li><a href="#ch5"><i class="fas fa-satellite"></i> 05 Разведка</a></li>
+        <li><a href="#ch6"><i class="fas fa-microchip"></i> 06 Техсуверенитет</a></li>
+        <li><a href="#ch7"><i class="fas fa-users"></i> 07 Экспертиза</a></li>
+        <li><a href="#ch8"><i class="fas fa-chart-line"></i> 08 Прогноз 2030</a></li>
+        <li><a href="#conclusion"><i class="fas fa-clipboard-list"></i> Выводы</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <!-- Быстрые факты -->
+    <div class="facts-grid">
+        <div class="fact-card"><div class="fact-number">1,5 млн</div><div>БПЛА получено в 2024</div></div>
+        <div class="fact-card"><div class="fact-number">130 тыс.</div><div>крупных БПЛА/год к 2030</div></div>
+        <div class="fact-card"><div class="fact-number">1 млн</div><div>специалистов к 2030</div></div>
+        <div class="fact-card"><div class="fact-number">>50%</div><div>компонентов из США</div></div>
+    </div>
+
+    <!-- Глава 1 - фото 1.jpg (1200x630) -->
+    <div id="ch1" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 01</span><h2>Официальная стратегия и институциональные изменения</h2></div>
+        <div class="chapter-content">
+            <div class="photo-place">
+                <img src="1.jpg" alt="Заседание коллегии Минобороны РФ" style="width:100%; border-radius:16px;">
+                <p>📸 Расширенное заседание коллегии Министерства обороны РФ, декабрь 2025 года</p>
+            </div>
+            <p>16 декабря 2025 года на расширенном заседании коллегии Министерства обороны РФ глава ведомства Андрей Белоусов заявил: <span class="highlight">«Особое внимание требуется уделить внедрению технологий искусственного интеллекта в войсках. Это позволит повысить эффективность ведения военных действий и оперативность принимаемых решений командующими и командирами всех уровней».</span> Министр выделил четыре ключевых направления работы на 2026 год: поставки дронов с ИИ (автоматическое удержание цели, автономная навигация), апробацию рекомендательной системы поддержки принятия решений на тактическом уровне, внедрение системы моделирования боевых действий по ПВО/ПРО и контрбатарейной борьбе, а также развитие инфраструктуры — наземные станции управления, ретрансляторы, современные средства связи.</p>
+            <p>В декабре 2024 года в России был создан отдельный род войск — <strong>Войска беспилотных систем</strong>. Это институциональное решение стало признанием того, что беспилотная авиация перестала быть вспомогательным средством и превратилась в полноценный род войск. Планируется открытие собственной военной академии для подготовки специалистов по БПЛА ориентировочно в 2027 году. Это сигнал перехода от военной импровизации к постоянной институциональной архитектуре. По прогнозам, спрос на специалистов по БПЛА в России ожидается на уровне <strong>одного миллиона человек к 2030 году</strong>.</p>
+            <div class="quote"><i class="fas fa-flag-checkered"></i> Ключевой вывод: создание Войск БПЛА и академии — признание стратегической роли беспилотных систем в современной войне.</div>
+        </div>
+    </div>
+
+    <!-- Глава 2 - фото 2.jpg (1200x800) -->
+    <div id="ch2" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 02</span><h2>Беспилотные системы с искусственным интеллектом</h2></div>
+        <div class="chapter-content">
+            <div class="photo-place">
+                <img src="2.jpg" alt="Дрон V2U" style="width:100%; border-radius:16px;">
+                <p>🛩️ Российский ударный дрон V2U — полностью автономная система с элементами искусственного интеллекта</p>
+            </div>
+            <p>Наиболее динамично развивающимся направлением военного ИИ в России являются беспилотные летательные аппараты. По данным американского аналитического центра CSIS, Россия, вероятно, уже развернула на поле боя <strong>полностью автономные беспилотные боевые системы</strong> — способные самостоятельно навигировать, выбирать цели и координироваться с другими дронами без какого-либо человеческого участия. Ключевой технологией российских БПЛА с ИИ является система автоматического захвата и сопровождения цели. Новые модификации способны захватывать цели с расстояния до 1 километра, а ИИ-сопровождение снижает расход батареи не менее чем на 25% по сравнению с ручным управлением даже опытным оператором.</p>
+            <div class="flex-row">
+                <div class="diagram-card"><canvas id="droneChart"></canvas></div>
+                <div class="stat-card"><div class="stat-number" id="stat1">0</div>БПЛА получено в 2024 (млн)</div>
+                <div class="stat-card"><div class="stat-number" id="stat2">0</div>пусков «Молния-2» (сент.25)</div>
+            </div>
+            <div class="table-wrapper">
+                <table class="styled-table">
+                    <thead><tr><th>Тип БПЛА</th><th>ИИ-функции</th><th>Автономность</th><th>Тактика</th></tr></thead>
+                    <tbody>
+                        <tr><td>V2U (семейство)</td><td>YOLOv5, визуальное распознавание</td><td>Полная (нет сигнала РЭБ)</td><td>Роевая, 6–7 дронов</td></tr>
+                        <tr><td>Ланцет-М</td><td>Автозахват, трекинг</td><td>Высокая</td><td>Барражирующий удар</td></tr>
+                        <tr><td>Молния-2</td><td>Адаптивная навигация</td><td>Частичная</td><td>Массированные пуски</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Ударные барражирующие боеприпасы «Ланцет» и разведывательно-ударные комплексы «Орион» демонстрируют высокие результаты в обнаружении и идентификации целей. Эксперты отмечают, что «Ланцет» постоянно модернизируется, получая улучшенные алгоритмы распознавания и сопровождения целей, что позволяет эффективно поражать как бронетехнику, так и укрепленные позиции противника.</p>
+        </div>
+    </div>
+
+    <!-- Глава 3 - фото 3.jpg (1300x977) -->
+    <div id="ch3" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 03</span><h2>Управление войсками: система «Свод» и ИИ-ассистенты</h2></div>
+        <div class="chapter-content">
+            <div class="photo-place">
+                <img src="3.jpg" alt="Система Свод" style="width:100%; border-radius:16px;">
+                <p>💻 Интерфейс системы «Свод» — интеграция разведывательных данных и поддержка принятия решений</p>
+            </div>
+            <p>Одной из ключевых разработок в области военного ИИ в России является система «Свод». Согласно сообщению Минобороны РФ, эта ИИ-система предназначена для поддержки принятия решений офицерами на поле боя. Система собирает и объединяет различные источники разведданных: спутниковые данные, аэрофотоснимки, отчеты разведки, информацию из открытых источников. Искусственный интеллект анализирует эти данные, моделирует возможные сценарии развития боевой обстановки и предлагает командирам варианты наилучших действий.</p>
+            <div class="quote"><i class="fas fa-brain"></i> «Свод» не является отдельным физическим устройством. Это программная архитектура, которая работает на сети военных компьютеров и планшетов. По сути, «Свод» представляет собой цифровой слой ПО и защищенной связи, аналогичный современным системам управления полем боя.</div>
+            <p>Операционные испытания системы были завершены в декабре 2025 года. Развертывание на передовой запланировано начать в апреле 2026 года, а к сентябрю 2026 года систему планируется внедрить в войсках повсеместно. Также стало известно, что российские разработчики создали экспериментальный образец шлема с искусственным интеллектом «Соратник» для анализа боевой обстановки и информирования военнослужащего о расположении союзников и сил противника.</p>
+            <div class="timeline">
+                <div class="timeline-item"><span class="timeline-year">2024</span><span>Создание Войск БПЛА</span></div>
+                <div class="timeline-item"><span class="timeline-year">2025</span><span>Испытания «Свода»</span></div>
+                <div class="timeline-item"><span class="timeline-year">2026</span><span>Развертывание на передовой</span></div>
+                <div class="timeline-item"><span class="timeline-year">2027</span><span>Академия БПЛА</span></div>
+                <div class="timeline-item"><span class="timeline-year">2030</span><span>1 млн специалистов</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Глава 4 - анимированный SVG -->
+    <div id="ch4" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 04</span><h2>ПВО/ПРО: ИИ против гиперзвуковых угроз</h2></div>
+        <div class="chapter-content">
+            <div class="animated-svg">
+                <svg width="100%" height="100" viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M70 45 L95 28 L120 45 L95 62 Z" fill="var(--accent)" opacity="0.7">
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 5,-5; 0,0" dur="2s" repeatCount="indefinite"/>
+                    </path>
+                    <text x="95" y="80" fill="var(--text-secondary)" font-size="10" text-anchor="middle">С-400/500</text>
+                    <text x="300" y="45" fill="var(--accent-light)" font-size="14" font-weight="bold">ИИ-АЛГОРИТМЫ</text>
+                    <text x="300" y="65" fill="var(--text-muted)" font-size="10">прогнозирование траекторий</text>
+                </svg>
+                <p>🚀 ИИ-ПРЕДИКТИВНОЕ УПРАВЛЕНИЕ ПВО</p>
+            </div>
+            <p>Российские зенитные ракетные комплексы С-400 «Триумф» и С-500 «Прометей» получают улучшенные алгоритмы обработки данных, что позволяет им эффективно противостоять гиперзвуковым угрозам и массированным атакам. Военный эксперт Александр Зимовский отмечает, что новые алгоритмы помогают лучше фильтровать помехи, выделять реальные цели на фоне ложных и распределять приоритеты поражения.</p>
+            <div class="diagram-card"><canvas id="pvoChart"></canvas></div>
+            <p>Традиционные алгоритмы сопровождения целей не всегда справляются с объектами, движущимися на скоростях свыше 5 Махов и способными маневрировать в полете. Улучшенные ИИ-алгоритмы предсказывают траекторию гиперзвуковых целей с большей точностью, что критически важно для успешного перехвата.</p>
+        </div>
+    </div>
+
+    <!-- Глава 5 - анимированный SVG -->
+    <div id="ch5" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 05</span><h2>Военная разведка и компьютерное зрение</h2></div>
+        <div class="chapter-content">
+            <div class="animated-svg">
+                <svg width="100%" height="100" viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="70" cy="45" r="20" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <animate attributeName="r" values="18;22;18" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="70" y="50" fill="var(--accent)" font-size="10" text-anchor="middle">СПУТНИК</text>
+                    <path d="M100 45 L180 45" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,4">
+                        <animate attributeName="stroke-dashoffset" from="0" to="16" dur="0.8s" repeatCount="indefinite"/>
+                    </path>
+                    <text x="300" y="45" fill="var(--text-secondary)" font-size="11" text-anchor="middle">КОМПЬЮТЕРНОЕ ЗРЕНИЕ</text>
+                    <text x="300" y="65" fill="var(--accent)" font-size="10" text-anchor="middle">→ распознавание техники 92%</text>
+                </svg>
+                <p>🛰️ НЕЙРОСЕТИ АНАЛИЗИРУЮТ СПУТНИКОВЫЕ СНИМКИ</p>
+            </div>
+            <p>Одной из главных проблем современной войны является не недостаток информации, а ее избыток. Спутники, БПЛА, радиоперехваты, данные от наземных датчиков генерируют терабайты информации, которую человеческий мозг не в состоянии обработать в реальном времени. Именно эту проблему призвана решить система «Свод» — она агрегирует данные из всех доступных источников и представляет командиру целостную картину боя с рекомендациями по оптимальным действиям.</p>
+            <div class="table-wrapper">
+                <table class="styled-table">
+                    <thead><tr><th>Источник данных</th><th>Объем/сутки</th><th>ИИ-обработка</th><th>Точность</th></tr></thead>
+                    <tbody>
+                        <tr><td>Спутниковая съемка</td><td>5+ ТБ</td><td>Сверточные сети</td><td>92%</td></tr>
+                        <tr><td>БПЛА разведки</td><td>10+ ТБ</td><td>YOLOv5, трекинг</td><td>88%</td></tr>
+                        <tr><td>Радиоперехват</td><td>3+ ТБ</td><td>NLP-модели</td><td>79%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Глава 6 - фото 6.jpg (2476x1602) -->
+    <div id="ch6" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 06</span><h2>Технологический суверенитет: вызовы и зависимости</h2></div>
+        <div class="chapter-content">
+            <div class="photo-place">
+                <img src="6.jpg" alt="Компоненты ИИ" style="width:100%; border-radius:16px;">
+                <p>🔬 Анализ происхождения микроэлектроники в российских беспилотниках — данные аналитического центра CSIS</p>
+            </div>
+            <p>Отчет CSIS содержит, пожалуй, самый неудобный для западных политиков вывод: <strong>более 50% всех компонентов для ИИ, извлеченных из российских беспилотников, производятся компаниями со штаб-квартирами в Соединенных Штатах</strong>. Среди 705 идентифицированных компонентов американские фирмы обеспечивают примерно 69% модулей памяти, 57% процессоров и 38% сенсоров. Китай при этом поставляет менее 9% от общего объема.</p>
+            <div class="diagram-card"><canvas id="componentsChart"></canvas></div>
+            <p>Вместо разработки крупных фундаментальных моделей ИИ с нуля Россия строит прикладные решения поверх существующих моделей с открытыми весами от западных разработчиков — Llama и Mistral, а также китайских Qwen и DeepSeek. Эта стратегия делает ставку на практическую способность, а не на теоретическое лидерство, позволяя быстро развертывать рабочие решения. Однако она создает и риски — зависимость от западных экосистем и потенциальную уязвимость в случае, если доступ к этим моделям будет ограничен.</p>
+        </div>
+    </div>
+
+    <!-- Глава 7 - анимированный SVG -->
+    <div id="ch7" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 07</span><h2>Мнения экспертов и международный контекст</h2></div>
+        <div class="chapter-content">
+            <div class="animated-svg">
+                <svg width="100%" height="90" viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg">
+                    <text x="80" y="35" fill="var(--accent)" font-size="13" font-weight="bold">А. Зимовский</text>
+                    <text x="330" y="35" fill="var(--accent)" font-size="13" font-weight="bold">CSIS</text>
+                    <text x="80" y="60" fill="var(--text-muted)" font-size="10">«Человек — конечный арбитр»</text>
+                    <text x="310" y="60" fill="var(--text-muted)" font-size="10">«Качественный отход к автономии»</text>
+                </svg>
+                <p>🎙️ ЭКСПЕРТНЫЕ ОЦЕНКИ И ПРОГНОЗЫ</p>
+            </div>
+            <p><span class="highlight">Александр Зимовский:</span> «Искусственный интеллект уже меняет военные технологии, но революционные изменения произойдут не сразу. Ключевые направления развития связаны с автономными системами — беспилотными летательными аппаратами и робототехникой, которые станут более точными и устойчивыми». Эксперт предупреждает о рисках, связанных с внедрением ИИ в военное дело, и подчеркивает: «Важно сохранить человеческий контроль над критическими решениями, особенно связанными с применением силы».</p>
+            <p><span class="highlight">Центр CSIS (апрель 2026):</span> Россия совершила качественный отход от дистанционно управляемых одноразовых дронов к полностью автономным системам на базе ИИ. Исследователи CSIS называют это «качественным отходом» и отмечают, что Россия, вероятно, уже развернула на поле боя полностью автономные беспилотные боевые системы.</p>
+            <div class="quote"><i class="fas fa-globe"></i> «Перед мировым сообществом стоит задача разработки международных правовых рамок за военным применением ИИ. Искусственный интеллект может сделать военные действия более точными и снизить потери, но только если человек останется конечным арбитром в принятии решений».</div>
+        </div>
+    </div>
+
+    <!-- Глава 8 - анимированный SVG -->
+    <div id="ch8" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ГЛАВА 08</span><h2>Перспективы развития до 2030 года</h2></div>
+        <div class="chapter-content">
+            <div class="stat-grid">
+                <div class="stat-card"><div class="stat-number" id="stat3">0</div>крупных БПЛА/год к 2030</div>
+                <div class="stat-card"><div class="stat-number" id="stat4">0</div>к 2035 году (прогноз)</div>
+                <div class="stat-card"><div class="stat-number" id="stat5">0</div>специалистов по БПЛА</div>
+                <div class="stat-card"><div class="stat-number" id="stat6">0</div>вычислительная мощность (эфлопс)</div>
+            </div>
+            <div class="flex-row">
+                <div class="diagram-card"><canvas id="forecastChart"></canvas></div>
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <thead><tr><th>Технология</th><th>Статус</th><th>Цель 2030</th></tr></thead>
+                        <tbody>
+                            <tr><td>Роевое управление БПЛА</td><td>Тестирование V2U</td><td>Широкое применение</td></tr>
+                            <tr><td>ИИ-ассистенты командиров</td><td>Апробация 2026</td><td>Все уровни управления</td></tr>
+                            <tr><td>Отечественные библиотеки ИИ</td><td>В разработке</td><td>Полный суверенитет</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p>На основе анализа заявлений руководства Минобороны и экспертных оценок можно выделить следующие ключевые тренды развития военного ИИ в России до 2030 года: полная автономия БПЛА (дальнейшее развитие систем, способных самостоятельно навигировать, выбирать цели и координироваться без участия человека), ИИ-ассистенты командиров (внедрение рекомендательных систем поддержки принятия решений на всех уровнях — от тактического до стратегического), цифровые двойники боевых действий (развитие систем моделирования для ПВО, ПРО и контрбатарейной борьбы), человеко-машинные интерфейсы (создание шлемов и других носимых устройств с ИИ для повышения ситуационной осведомленности солдата).</p>
+        </div>
+    </div>
+
+    <!-- Заключение - анимированный SVG -->
+    <div id="conclusion" class="chapter">
+        <div class="chapter-header"><span class="chapter-number">ВЫВОДЫ</span><h2>Итоги и стратегические прогнозы</h2></div>
+        <div class="chapter-content">
+            <div class="animated-svg">
+                <svg width="100%" height="80" viewBox="0 0 500 70" xmlns="http://www.w3.org/2000/svg">
+                    <text x="250" y="35" fill="var(--accent)" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">
+                        ИИ = КЛЮЧЕВОЙ ФАКТОР БОЕСПОСОБНОСТИ
+                        <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+                    </text>
+                </svg>
+                <p>🏁 РОССИЯ НА ПЕРЕДНЕМ КРАЕ ВНЕДРЕНИЯ БОЕВОГО ИИ</p>
+            </div>
+            <p>Проведенный анализ позволяет сделать следующие выводы о состоянии и перспективах развития искусственного интеллекта в вооруженных силах Российской Федерации. <strong>ИИ стал приоритетом государственной военной политики.</strong> Заявления руководства Минобороны, создание Войск беспилотных систем и масштабные планы по производству свидетельствуют о том, что ИИ рассматривается как ключевой фактор боеспособности наравне с огневой мощью и защищенностью техники. <strong>Практическое применение уже началось.</strong> Российские войска получают беспилотники с элементами ИИ, включая системы с автоматическим захватом цели и полностью автономные дроны семейства V2U, которые действуют без радиосигнала и способны к роевой координации.</p>
+            <div class="quote"><i class="fas fa-globe"></i> Главный вывод заключается в том, что Россия находится на переднем крае внедрения ИИ в военную сферу, используя сочетание собственных разработок, адаптации открытых технологий и инноваций, рождающихся в волонтерских мастерских. Успех этой программы будет зависеть от способности преодолеть технологическую зависимость от Запада и создать устойчивую отечественную экосистему военного ИИ.</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <i class="fas fa-file-alt"></i> Аналитический обзор «Искусственный интеллект в вооруженных силах РФ: практика и перспективы развития» — актуальные данные апреля 2026.<br> Источники: Минобороны РФ, CSIS, экспертные оценки Александра Зимовского и Дмитрия Корнева.
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        let ws = document.documentElement.scrollTop;
+        let h = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById('readingProgress').style.width = (ws / h) * 100 + '%';
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const icon = themeBtn.querySelector('i');
+        icon.classList.toggle('fa-moon');
+        icon.classList.toggle('fa-sun');
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const revealElements = document.querySelectorAll('.chapter, .stat-card, .table-wrapper, .diagram-card, .facts-grid, .timeline, .animated-svg, .photo-place');
+    function checkReveal() {
+        const windowHeight = window.innerHeight;
+        revealElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < windowHeight - 100) el.classList.add('visible');
+        });
+    }
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('load', checkReveal);
+
+    const sections = document.querySelectorAll('.chapter');
+    const navLinks = document.querySelectorAll('.sticky-toc a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            if (scrollY >= section.offsetTop - 150) current = '#' + section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === current) link.classList.add('active');
+        });
+    });
+
+    function animateCounter(el, target, suffix='') {
+        let cur = 0, inc = target/45;
+        let t = setInterval(() => {
+            cur += inc;
+            if (cur >= target) { el.innerText = target.toLocaleString() + suffix; clearInterval(t); }
+            else el.innerText = Math.floor(cur).toLocaleString() + suffix;
+        }, 25);
+    }
+    animateCounter(document.getElementById('stat1'), 1.5, ' млн');
+    animateCounter(document.getElementById('stat2'), 2200, '');
+    animateCounter(document.getElementById('stat3'), 130, ' тыс.');
+    animateCounter(document.getElementById('stat4'), 350, ' тыс.');
+    animateCounter(document.getElementById('stat5'), 1, ' млн');
+    animateCounter(document.getElementById('stat6'), 1, ' эфлопс');
+
+    new Chart(document.getElementById('droneChart'), {
+        type: 'bar',
+        data: { labels: ['2024','2025','2027','2030'], datasets: [{ label: 'Крупные БПЛА (тыс./год)', data: [30,55,85,130], backgroundColor: '#d4a259', borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: '#d4a259' } } }, animation: { duration: 1500, easing: 'easeOutBounce' } }
+    });
+    new Chart(document.getElementById('pvoChart'), {
+        type: 'line',
+        data: { labels: ['С-400 (2025)','С-500+ИИ','К 2028'], datasets: [{ label: 'Перехват гиперзвука (%)', data: [60,84,93], borderColor: '#d4a259', tension: 0.3 }] },
+        options: { responsive: true, animation: { duration: 1500 }, plugins: { legend: { labels: { color: '#d4a259' } } } }
+    });
+    new Chart(document.getElementById('componentsChart'), {
+        type: 'pie',
+        data: { labels: ['США память 69%','США процессоры 57%','Китай 9%','Прочие'], datasets: [{ data: [69,57,9,15], backgroundColor: ['#b84c3c','#a57c2c','#5a9e6e','#3a5a4a'] }] },
+        options: { responsive: true, animation: { duration: 1500 }, plugins: { legend: { labels: { color: '#d4a259' } } } }
+    });
+    new Chart(document.getElementById('forecastChart'), {
+        type: 'bar',
+        data: { labels: ['2025','2027','2030','2035'], datasets: [{ label: 'Автономные БПЛА (% от парка)', data: [25,55,78,88], backgroundColor: '#d4a259' }] },
+        options: { responsive: true, animation: { duration: 1500 }, plugins: { legend: { labels: { color: '#d4a259' } } } }
+    });
+</script>
+</body>
+</html>
